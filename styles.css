@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
@@ -40,6 +41,8 @@ body::before {
   z-index: -1;
 }
 
+/* HEADER */
+
 header {
   height: 80px;
   padding: 0 9%;
@@ -49,7 +52,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #090d0beF;
+  background: #090d0bef;
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
 }
@@ -67,7 +70,7 @@ header {
 
 nav {
   display: flex;
-  gap: 32px;
+  gap: 25px;
 }
 
 nav a {
@@ -81,6 +84,8 @@ nav a:hover {
   color: var(--green);
 }
 
+/* CONTENIDO */
+
 main {
   width: 82%;
   max-width: 1100px;
@@ -90,6 +95,16 @@ main {
 section {
   padding: 110px 0;
 }
+
+.tag {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+/* INICIO */
 
 .hero {
   min-height: 680px;
@@ -108,14 +123,6 @@ section {
   font: 700 170px 'Space Grotesk';
   color: #9effb509;
   pointer-events: none;
-}
-
-.tag {
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 22px;
 }
 
 .hero h1 {
@@ -140,6 +147,8 @@ section {
   font-size: 15px;
 }
 
+/* BOTONES */
+
 .button {
   display: inline-block;
   margin-top: 30px;
@@ -158,6 +167,8 @@ section {
   box-shadow: 0 10px 35px #9effb530;
 }
 
+/* TITULOS Y TEXTOS */
+
 section h2 {
   font: 700 clamp(32px, 5vw, 48px) 'Space Grotesk';
   letter-spacing: -2px;
@@ -171,13 +182,13 @@ section > p:not(.tag) {
   line-height: 2;
 }
 
-#sobre-mi {
+#sobre-mi,
+#habilidades,
+#proyectos {
   border-top: 1px solid var(--border);
 }
 
-#habilidades {
-  border-top: 1px solid var(--border);
-}
+/* HABILIDADES */
 
 .skills {
   display: grid;
@@ -203,6 +214,71 @@ section > p:not(.tag) {
   box-shadow: 0 10px 30px #0005;
 }
 
+/* PROYECTOS */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.project-card {
+  background: linear-gradient(145deg, #17221a, #101611);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--green);
+  box-shadow: 0 12px 35px #0006;
+}
+
+.project-icon {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.project-number {
+  color: var(--green) !important;
+  font-size: 10px !important;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.project-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.project-card > p:not(.project-number) {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.project-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.project-tech span {
+  color: var(--green);
+  background: #9effb510;
+  border: 1px solid #9effb525;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-size: 10px;
+}
+
+/* CONTACTO */
+
 #contacto {
   text-align: center;
   background: radial-gradient(ellipse at center, #1b3824, #090d0b 70%);
@@ -215,6 +291,8 @@ section > p:not(.tag) {
 #contacto > p {
   margin: auto;
 }
+
+/* FOOTER */
 
 footer {
   border-top: 1px solid var(--border);
@@ -229,6 +307,27 @@ footer {
   color: #090d0b;
 }
 
+/* ANIMACIONES */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .projects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media(max-width: 700px) {
   header {
     height: auto;
@@ -241,7 +340,8 @@ footer {
   nav {
     width: 100%;
     justify-content: center;
-    gap: 17px;
+    gap: 15px;
+    flex-wrap: wrap;
   }
 
   nav a {
@@ -279,13 +379,8 @@ footer {
   }
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+@media(max-width: 550px) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
 }
